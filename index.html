@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#08182f" />
+    <title>照片圣诵树</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B3%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app" id="app">
+      <div class="stars" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <button class="icon-button" id="editButton" title="编辑照片" aria-label="编辑照片">✦</button>
+        <div class="brand">
+          <span>MY CHRISTMAS</span>
+          <strong>照片圣诵树</strong>
+        </div>
+        <button class="icon-button" id="shareButton" title="分享" aria-label="分享">↗</button>
+      </header>
+
+      <section class="tree-stage" aria-label="圣诵树">
+        <div class="moon" aria-hidden="true"></div>
+        <div class="tree-wrap">
+          <div class="star-top" aria-hidden="true">★</div>
+          <div class="tree-lights" id="treeLights" aria-hidden="true"></div>
+          <div class="tree" id="tree">
+            <svg class="tree-svg" viewBox="0 0 360 500" role="img" aria-label="圣诞树">
+              <defs>
+                <linearGradient id="pine" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#2e7d58" />
+                  <stop offset="0.55" stop-color="#174c3b" />
+                  <stop offset="1" stop-color="#0d3229" />
+                </linearGradient>
+                <filter id="shadow">
+                  <feDropShadow dx="0" dy="8" stdDeviation="8" flood-opacity=".28" />
+                </filter>
+              </defs>
+              <g fill="url(#pine)" filter="url(#shadow)">
+                <path d="M180 24C156 83 129 122 76 188c35-12 65-18 98-15-41 52-80 86-143 141 65-17 110-21 149-11-45 54-91 96-148 137 82-11 120-13 148-7v29h-34v32h168v-32h-34v-29c28-6 66-4 148 7-57-41-103-83-148-137 39-10 84-6 149 11-63-55-102-89-143-141 33-3 63 3 98 15-53-66-80-105-104-164z" />
+              </g>
+            </svg>
+            <div class="photo-ornaments" id="photoOrnaments"></div>
+          </div>
+          <div class="ground" aria-hidden="true"></div>
+        </div>
+
+        <div class="greeting">
+          <p id="greetingText">Merry Christmas</p>
+          <span id="greetingSubtext">愿你被温柔相待</span>
+        </div>
+      </section>
+
+      <aside class="editor" id="editor" aria-hidden="true">
+        <div class="editor-grabber"></div>
+        <div class="editor-head">
+          <div>
+            <h2>装饰照片</h2>
+            <p>最多 8 张，点击可更换</p>
+          </div>
+          <button class="text-button" id="closeEditor">完成</button>
+        </div>
+        <div class="photo-strip" id="photoStrip"></div>
+        <button class="add-button" id="addPhoto">
+          <span>＋</span>
+          添加照片
+        </button>
+        <input type="file" id="fileInput" accept="image/*" multiple hidden />
+        <label class="message-field">
+          <span>祝福语</span>
+          <input id="messageInput" maxlength="18" value="愿你被温柔相待" />
+        </label>
+      </aside>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
